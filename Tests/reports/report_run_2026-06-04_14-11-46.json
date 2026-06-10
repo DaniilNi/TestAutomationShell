@@ -1,0 +1,342 @@
+{
+  "id": "run_2026-06-04_14-11-46",
+  "targetType": "URL",
+  "targetValue": "https://ru.wikipedia.org",
+  "totalTests": 27,
+  "durationMs": 568824,
+  "date": "2026-06-04T14:17:30.1851047+06:00",
+  "durationString": "568,8 \u0441",
+  "dateString": "04.06.2026 14:17",
+  "tests": [
+    {
+      "name": "Breadcrumbs navigation",
+      "specFile": "breadcrumbs.spec.ts",
+      "status": "passed",
+      "durationMs": 9522,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "Breadcrumbs found: 0\n"
+    },
+    {
+      "name": "Brute force protection",
+      "specFile": "brute-force.spec.ts",
+      "status": "timedOut",
+      "durationMs": 90269,
+      "errorMessage": "\u001B[31mTest timeout of 90000ms exceeded.\u001B[39m",
+      "errorStack": "\u001B[31mTest timeout of 90000ms exceeded.\u001B[39m",
+      "terminalOutput": null
+    },
+    {
+      "name": "Navigation buttons",
+      "specFile": "buttons-navigation.spec.ts",
+      "status": "passed",
+      "durationMs": 20418,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "Buttons found: 19\nButton 3: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/w/index.php?search=\u0026title=%D0%A1%D0%BB%D1%83%D0%B6%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F%3A%D0%9F%D0%BE%D0%B8%D1%81%D0%BA\nButton 7: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nButton 8: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nButton 9: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nButton 10: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nButton 11: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nButton 12: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nButton 13: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nButton 14: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nButton 15: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\n"
+    },
+    {
+      "name": "Add item to cart",
+      "specFile": "cart.spec.ts",
+      "status": "failed",
+      "durationMs": 13200,
+      "errorMessage": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mlocator\u001B[39m\u001B[2m).\u001B[22mtoBeVisible\u001B[2m(\u001B[22m\u001B[2m)\u001B[22m failed\n\nLocator: locator(\u0027button:has-text(\u0022Add\u0022),\\n    button:has-text(\u0022Cart\u0022),\\n    button:has-text(\u0022\u041A\u0443\u043F\u0438\u0442\u044C\u0022),\\n    button:has-text(\u0022\u0412 \u043A\u043E\u0440\u0437\u0438\u043D\u0443\u0022),\\n    button:has-text(\u0022\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C\u0022)\u0027).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001B[2m  - Expect \u0022toBeVisible\u0022 with timeout 10000ms\u001B[22m\n\u001B[2m  - waiting for locator(\u0027button:has-text(\u0022Add\u0022),\\n    button:has-text(\u0022Cart\u0022),\\n    button:has-text(\u0022\u041A\u0443\u043F\u0438\u0442\u044C\u0022),\\n    button:has-text(\u0022\u0412 \u043A\u043E\u0440\u0437\u0438\u043D\u0443\u0022),\\n    button:has-text(\u0022\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C\u0022)\u0027).first()\u001B[22m\n",
+      "errorStack": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mlocator\u001B[39m\u001B[2m).\u001B[22mtoBeVisible\u001B[2m(\u001B[22m\u001B[2m)\u001B[22m failed\n\nLocator: locator(\u0027button:has-text(\u0022Add\u0022),\\n    button:has-text(\u0022Cart\u0022),\\n    button:has-text(\u0022\u041A\u0443\u043F\u0438\u0442\u044C\u0022),\\n    button:has-text(\u0022\u0412 \u043A\u043E\u0440\u0437\u0438\u043D\u0443\u0022),\\n    button:has-text(\u0022\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C\u0022)\u0027).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001B[2m  - Expect \u0022toBeVisible\u0022 with timeout 10000ms\u001B[22m\n\u001B[2m  - waiting for locator(\u0027button:has-text(\u0022Add\u0022),\\n    button:has-text(\u0022Cart\u0022),\\n    button:has-text(\u0022\u041A\u0443\u043F\u0438\u0442\u044C\u0022),\\n    button:has-text(\u0022\u0412 \u043A\u043E\u0440\u0437\u0438\u043D\u0443\u0022),\\n    button:has-text(\u0022\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C\u0022)\u0027).first()\u001B[22m\n\n    at C:\\Users\\Daniel Nee\\Documents\\App\\TestAutomationShell\\Tests\\tests\\cart.spec.ts:19:6",
+      "terminalOutput": null
+    },
+    {
+      "name": "Checkbox functionality",
+      "specFile": "checkboxes.spec.ts",
+      "status": "failed",
+      "durationMs": 5078,
+      "errorMessage": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001B[2m  - waiting for locator(\u0027input[type=\u0022checkbox\u0022]\u0027).nth(5)\u001B[22m\n\u001B[2m    - locator resolved to \u003Cinput role=\u0022button\u0022 type=\u0022checkbox\u0022 aria-haspopup=\u0022true\u0022 id=\u0022p-lang-btn-checkbox\u0022 data-event-name=\u0022ui.dropdown-p-lang-btn\u0022 class=\u0022vector-dropdown-checkbox mw-interlanguage-selector\u0022 aria-label=\u0022\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u043A \u0441\u0442\u0430\u0442\u044C\u0435 \u043D\u0430 \u0434\u0440\u0443\u0433\u043E\u043C \u044F\u0437\u044B\u043A\u0435. \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u043E \u043D\u0430 42 \u044F\u0437\u044B\u043A\u0430\u0445\u0022/\u003E\u001B[22m\n\u001B[2m  - attempting click action\u001B[22m\n\u001B[2m    - waiting for element to be visible, enabled and stable\u001B[22m\n\u001B[2m    - element is visible, enabled and stable\u001B[22m\n\u001B[2m    - scrolling into view if needed\u001B[22m\n\u001B[2m    - done scrolling\u001B[22m\n\u001B[2m    - performing click action\u001B[22m\n\u001B[2m    - click action done\u001B[22m\n\u001B[2m    - waiting for scheduled navigations to finish\u001B[22m\n\u001B[2m    - navigations have finished\u001B[22m\n",
+      "errorStack": "Error: locator.check: Clicking the checkbox did not change its state\nCall log:\n\u001B[2m  - waiting for locator(\u0027input[type=\u0022checkbox\u0022]\u0027).nth(5)\u001B[22m\n\u001B[2m    - locator resolved to \u003Cinput role=\u0022button\u0022 type=\u0022checkbox\u0022 aria-haspopup=\u0022true\u0022 id=\u0022p-lang-btn-checkbox\u0022 data-event-name=\u0022ui.dropdown-p-lang-btn\u0022 class=\u0022vector-dropdown-checkbox mw-interlanguage-selector\u0022 aria-label=\u0022\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u043A \u0441\u0442\u0430\u0442\u044C\u0435 \u043D\u0430 \u0434\u0440\u0443\u0433\u043E\u043C \u044F\u0437\u044B\u043A\u0435. \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u043E \u043D\u0430 42 \u044F\u0437\u044B\u043A\u0430\u0445\u0022/\u003E\u001B[22m\n\u001B[2m  - attempting click action\u001B[22m\n\u001B[2m    - waiting for element to be visible, enabled and stable\u001B[22m\n\u001B[2m    - element is visible, enabled and stable\u001B[22m\n\u001B[2m    - scrolling into view if needed\u001B[22m\n\u001B[2m    - done scrolling\u001B[22m\n\u001B[2m    - performing click action\u001B[22m\n\u001B[2m    - click action done\u001B[22m\n\u001B[2m    - waiting for scheduled navigations to finish\u001B[22m\n\u001B[2m    - navigations have finished\u001B[22m\n\n    at C:\\Users\\Daniel Nee\\Documents\\App\\TestAutomationShell\\Tests\\tests\\checkboxes.spec.ts:23:20",
+      "terminalOutput": "Checkboxes found: 6\nCheckbox 0 tested\nCheckbox 4 tested\n"
+    },
+    {
+      "name": "No console errors",
+      "specFile": "console-errors.spec.ts",
+      "status": "passed",
+      "durationMs": 4146,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": null
+    },
+    {
+      "name": "Deep linking",
+      "specFile": "deep-linking.spec.ts",
+      "status": "failed",
+      "durationMs": 19419,
+      "errorMessage": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mreceived\u001B[39m\u001B[2m).\u001B[22mtoContain\u001B[2m(\u001B[22m\u001B[32mexpected\u001B[39m\u001B[2m) // indexOf\u001B[22m\n\nExpected substring: \u001B[32m\u0022/wiki/%D0%A1%D0%BB%D1%83%D0%B6%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F:%D0%A1%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\u0022\u001B[39m\nReceived string:    \u001B[31m\u0022https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%B3%D0%B5%D0%BD,_%D0%AD%D0%B4%D1%83%D0%B0%D1%80%D0%B4\u0022\u001B[39m",
+      "errorStack": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mreceived\u001B[39m\u001B[2m).\u001B[22mtoContain\u001B[2m(\u001B[22m\u001B[32mexpected\u001B[39m\u001B[2m) // indexOf\u001B[22m\n\nExpected substring: \u001B[32m\u0022/wiki/%D0%A1%D0%BB%D1%83%D0%B6%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F:%D0%A1%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\u0022\u001B[39m\nReceived string:    \u001B[31m\u0022https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%B3%D0%B5%D0%BD,_%D0%AD%D0%B4%D1%83%D0%B0%D1%80%D0%B4\u0022\u001B[39m\n    at C:\\Users\\Daniel Nee\\Documents\\App\\TestAutomationShell\\Tests\\tests\\deep-linking.spec.ts:40:8",
+      "terminalOutput": "Links found: 368\nDeep link passed: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nDeep link passed: https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%A1%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%B8%D0%B5\nDeep link passed: https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%98%D0%B7%D0%B1%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5_%D1%81%D1%82%D0%B0%D1%82%D1%8C%D0%B8\n"
+    },
+    {
+      "name": "Dropdown functionality",
+      "specFile": "dropdowns.spec.ts",
+      "status": "passed",
+      "durationMs": 4651,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "Dropdowns found: 0\n"
+    },
+    {
+      "name": "Email confirmation validation",
+      "specFile": "email-confirmation.spec.ts",
+      "status": "passed",
+      "durationMs": 3559,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "Email validation passed\n"
+    },
+    {
+      "name": "Check entered URL loads successfully",
+      "specFile": "generic_url.spec.ts",
+      "status": "passed",
+      "durationMs": 3608,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": null
+    },
+    {
+      "name": "Input fields validation",
+      "specFile": "input-fields.spec.ts",
+      "status": "passed",
+      "durationMs": 2848,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "Inputs found: 0\n"
+    },
+    {
+      "name": "Input masks validation",
+      "specFile": "input-masks.spec.ts",
+      "status": "passed",
+      "durationMs": 5024,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "Masked inputs found: 0\n"
+    },
+    {
+      "name": "Invalid login",
+      "specFile": "invalid-login.spec.ts",
+      "status": "timedOut",
+      "durationMs": 90183,
+      "errorMessage": "\u001B[31mTest timeout of 90000ms exceeded.\u001B[39m",
+      "errorStack": "\u001B[31mTest timeout of 90000ms exceeded.\u001B[39m",
+      "terminalOutput": null
+    },
+    {
+      "name": "Links validation",
+      "specFile": "links-navigation.spec.ts",
+      "status": "failed",
+      "durationMs": 32772,
+      "errorMessage": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mreceived\u001B[39m\u001B[2m).\u001B[22mtoBeLessThan\u001B[2m(\u001B[22m\u001B[32mexpected\u001B[39m\u001B[2m)\u001B[22m\n\nExpected: \u003C \u001B[32m400\u001B[39m\nReceived:   \u001B[31m404\u001B[39m",
+      "errorStack": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mreceived\u001B[39m\u001B[2m).\u001B[22mtoBeLessThan\u001B[2m(\u001B[22m\u001B[32mexpected\u001B[39m\u001B[2m)\u001B[22m\n\nExpected: \u003C \u001B[32m400\u001B[39m\nReceived:   \u001B[31m404\u001B[39m\n    at C:\\Users\\Daniel Nee\\Documents\\App\\TestAutomationShell\\Tests\\tests\\links-navigation.spec.ts:37:8",
+      "terminalOutput": "Links found: 368\nLink #bodyContent passed\nLink /wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 passed\nLink /wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%A1%D0%BE%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%B8%D0%B5 passed\nLink /wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%98%D0%B7%D0%B1%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5_%D1%81%D1%82%D0%B0%D1%82%D1%8C%D0%B8 passed\nLink /wiki/%D0%A1%D0%BB%D1%83%D0%B6%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F:%D0%A1%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 passed\nLink /wiki/%D0%9F%D0%BE%D1%80%D1%82%D0%B0%D0%BB:%D0%A2%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B5_%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D1%8F passed\nLink /wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D1%8F_%D0%BE%D0%B1_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B0%D1%85 passed\nLink /wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0:%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5 passed\nLink /wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%BE passed\nLink /wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%A4%D0%BE%D1%80%D1%83%D0%BC passed\nLink /wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0 passed\nLink /wiki/%D0%A1%D0%BB%D1%83%D0%B6%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F:%D0%A1%D0%B2%D0%B5%D0%B6%D0%B8%D0%B5_%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B8 passed\nLink /wiki/%D0%A1%D0%BB%D1%83%D0%B6%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F:%D0%9D%D0%BE%D0%B2%D1%8B%D0%B5_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B passed\nLink /wiki/%D0%A1%D0%BB%D1%83%D0%B6%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F:%D0%A1%D0%BF%D0%B5%D1%86%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B passed\nLink /wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 passed\nLink https://az.wikipedia.org/wiki/ passed\nLink https://donate.wikimedia.org/?wmf_source=donate\u0026wmf_medium=sidebar\u0026wmf_campaign=az.wikipedia.org\u0026uselang=az passed\nLink # passed\nLink https://be.wikipedia.org/wiki/ passed\n"
+    },
+    {
+      "name": "Successful login",
+      "specFile": "login.spec.ts",
+      "status": "timedOut",
+      "durationMs": 90174,
+      "errorMessage": "\u001B[31mTest timeout of 90000ms exceeded.\u001B[39m",
+      "errorStack": "\u001B[31mTest timeout of 90000ms exceeded.\u001B[39m",
+      "terminalOutput": null
+    },
+    {
+      "name": "Logout functionality",
+      "specFile": "logout.spec.ts",
+      "status": "passed",
+      "durationMs": 4380,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "Logout not found\n"
+    },
+    {
+      "name": "Menu navigation",
+      "specFile": "menu-navigation.spec.ts",
+      "status": "failed",
+      "durationMs": 5677,
+      "errorMessage": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mreceived\u001B[39m\u001B[2m).\u001B[22mnot\u001B[2m.\u001B[22mtoBe\u001B[2m(\u001B[22m\u001B[32mexpected\u001B[39m\u001B[2m) // Object.is equality\u001B[22m\n\nExpected: not \u001B[32m\u0022https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\u0022\u001B[39m",
+      "errorStack": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mreceived\u001B[39m\u001B[2m).\u001B[22mnot\u001B[2m.\u001B[22mtoBe\u001B[2m(\u001B[22m\u001B[32mexpected\u001B[39m\u001B[2m) // Object.is equality\u001B[22m\n\nExpected: not \u001B[32m\u0022https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\u0022\u001B[39m\n    at C:\\Users\\Daniel Nee\\Documents\\App\\TestAutomationShell\\Tests\\tests\\menu-navigation.spec.ts:41:24",
+      "terminalOutput": "Menu items found: 101\n"
+    },
+    {
+      "name": "Page loads successfully",
+      "specFile": "page-load.spec.ts",
+      "status": "passed",
+      "durationMs": 5340,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": null
+    },
+    {
+      "name": "Password recovery",
+      "specFile": "password-recovery.spec.ts",
+      "status": "failed",
+      "durationMs": 13668,
+      "errorMessage": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mlocator\u001B[39m\u001B[2m).\u001B[22mtoBeVisible\u001B[2m(\u001B[22m\u001B[2m)\u001B[22m failed\n\nLocator: locator(\u0027a:has-text(\u0022Forgot\u0022),\\n    a:has-text(\u0022Reset\u0022),\\n    a:has-text(\u0022\u0417\u0430\u0431\u044B\u043B\u0438\u0022)\u0027).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001B[2m  - Expect \u0022toBeVisible\u0022 with timeout 10000ms\u001B[22m\n\u001B[2m  - waiting for locator(\u0027a:has-text(\u0022Forgot\u0022),\\n    a:has-text(\u0022Reset\u0022),\\n    a:has-text(\u0022\u0417\u0430\u0431\u044B\u043B\u0438\u0022)\u0027).first()\u001B[22m\n",
+      "errorStack": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mlocator\u001B[39m\u001B[2m).\u001B[22mtoBeVisible\u001B[2m(\u001B[22m\u001B[2m)\u001B[22m failed\n\nLocator: locator(\u0027a:has-text(\u0022Forgot\u0022),\\n    a:has-text(\u0022Reset\u0022),\\n    a:has-text(\u0022\u0417\u0430\u0431\u044B\u043B\u0438\u0022)\u0027).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001B[2m  - Expect \u0022toBeVisible\u0022 with timeout 10000ms\u001B[22m\n\u001B[2m  - waiting for locator(\u0027a:has-text(\u0022Forgot\u0022),\\n    a:has-text(\u0022Reset\u0022),\\n    a:has-text(\u0022\u0417\u0430\u0431\u044B\u043B\u0438\u0022)\u0027).first()\u001B[22m\n\n    at C:\\Users\\Daniel Nee\\Documents\\App\\TestAutomationShell\\Tests\\tests\\password-recovery.spec.ts:17:4",
+      "terminalOutput": null
+    },
+    {
+      "name": "Protected routes",
+      "specFile": "protected-routes.spec.ts",
+      "status": "passed",
+      "durationMs": 12309,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "/admin -\u003E https://ru.wikipedia.org/admin (Status: 404)\n/dashboard -\u003E https://ru.wikipedia.org/dashboard (Status: 404)\n/profile -\u003E https://ru.wikipedia.org/profile (Status: 404)\n/settings -\u003E https://ru.wikipedia.org/settings (Status: 404)\n"
+    },
+    {
+      "name": "Radio buttons functionality",
+      "specFile": "radio-buttons.spec.ts",
+      "status": "passed",
+      "durationMs": 5052,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "Radio buttons found: 8\nRadio 0 tested\nRadio 1 tested\nRadio 2 tested\nRadio 3 tested\nRadio 4 tested\nRadio 5 tested\nRadio 6 tested\nRadio 7 tested\n"
+    },
+    {
+      "name": "Registration form",
+      "specFile": "registration.spec.ts",
+      "status": "passed",
+      "durationMs": 10000,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "Registration page not found\n"
+    },
+    {
+      "name": "Responsive layout works",
+      "specFile": "responsive.spec.ts",
+      "status": "passed",
+      "durationMs": 9540,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": null
+    },
+    {
+      "name": "Roles and permissions",
+      "specFile": "roles.spec.ts",
+      "status": "failed",
+      "durationMs": 4884,
+      "errorMessage": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mreceived\u001B[39m\u001B[2m).\u001B[22mtoBeTruthy\u001B[2m()\u001B[22m\n\nReceived: \u001B[31mfalse\u001B[39m",
+      "errorStack": "Error: \u001B[2mexpect(\u001B[22m\u001B[31mreceived\u001B[39m\u001B[2m).\u001B[22mtoBeTruthy\u001B[2m()\u001B[22m\n\nReceived: \u001B[31mfalse\u001B[39m\n    at C:\\Users\\Daniel Nee\\Documents\\App\\TestAutomationShell\\Tests\\tests\\roles.spec.ts:26:22",
+      "terminalOutput": "Admin restriction: false\n"
+    },
+    {
+      "name": "Session timeout",
+      "specFile": "session-timeout.spec.ts",
+      "status": "passed",
+      "durationMs": 8522,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "Waiting for session timeout...\nCurrent URL:\n    https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nInitial URL: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nCurrent URL: https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\n"
+    },
+    {
+      "name": "SPA routing",
+      "specFile": "spa-routing.spec.ts",
+      "status": "timedOut",
+      "durationMs": 90327,
+      "errorMessage": "\u001B[31mTest timeout of 90000ms exceeded.\u001B[39m",
+      "errorStack": "\u001B[31mTest timeout of 90000ms exceeded.\u001B[39m",
+      "terminalOutput": "SPA links found: 369\nSPA route failed\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://donate.wikimedia.org/w/index.php?title=Special:LandingPage\u0026country=KZ\u0026uselang=ru\u0026wmf_medium=sidebar\u0026wmf_source=donate\u0026wmf_campaign=ru.wikipedia.org\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://auth.wikimedia.org/ruwiki/wiki/%D0%A1%D0%BB%D1%83%D0%B6%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F:%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C_%D1%83%D1%87%D1%91%D1%82%D0%BD%D1%83%D1%8E_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C?useformat=desktop\u0026usesul3=1\u0026returnto=%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F\u002B%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\u0026centralauthLoginToken=3256ce12c7b200595412c5d71afb7b93\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://auth.wikimedia.org/ruwiki/wiki/%D0%A1%D0%BB%D1%83%D0%B6%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F:%D0%92%D1%85%D0%BE%D0%B4?useformat=desktop\u0026usesul3=1\u0026returnto=%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F\u002B%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\u0026centralauthLoginToken=74d63750cd067d2b3795abb4369f5d22\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5:%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/w/index.php?title=%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\u0026action=edit\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/w/index.php?title=%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0\u0026action=history\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D1%82\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0:%D0%92%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8E\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%A1%D0%BB%D1%83%D0%B6%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F:%D0%A1%D1%82%D0%B0%D1%82%D0%B8%D1%81%D1%82%D0%B8%D0%BA%D0%B0\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9_%D1%8F%D0%B7%D1%8B%D0%BA\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%9C%D0%B0%D1%81%D1%82%D0%B5%D1%80_%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%B9\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%92%D0%B8%D0%BA%D0%B8%D0%BF%D0%B5%D0%B4%D0%B8%D1%8F:%D0%A1%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%80%D1%82%D0%B0%D0%BB:%D0%9E%D0%B1%D0%B7%D0%BE%D1%80\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/Fat_Lip\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0#/media/%D0%A4%D0%B0%D0%B9%D0%BB:Deryck_Whibley_singing_with_black_guitar.jpg\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/Fat_Lip\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D1%8F%D0%B7%D1%8B%D0%BA\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/Sum_41\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/All_Killer_No_Filler\nSPA route changed:\n          https://ru.wikipedia.org/wiki/%D0%97%D0%B0%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D0%B0%D1%8F_%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0 -\u003E https://ru.wikipedia.org/wiki/%D0%A3%D0%B8%D0%B1%D0%BB%D0%B8,_%D0%94%D0%B5%D1%80%D0%B8%D0%BA\nSPA route failed\n"
+    },
+    {
+      "name": "Form validation",
+      "specFile": "validation.spec.ts",
+      "status": "passed",
+      "durationMs": 4254,
+      "errorMessage": null,
+      "errorStack": null,
+      "terminalOutput": "Forms found: 5\nRequired fields: 0\nForm 0 validated\nRequired fields: 0\nForm 1 validated\nRequired fields: 0\nForm 2 validated\nRequired fields: 0\nForm 3 validated\nRequired fields: 0\nForm 4 validated\n"
+    }
+  ],
+  "recommendations": [
+    {
+      "title": "\u041C\u0435\u0434\u043B\u0435\u043D\u043D\u043E\u0435 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435 \u0442\u0435\u0441\u0442\u0430 (\u0421\u043B\u0430\u0431\u043E\u0435 \u043C\u0435\u0441\u0442\u043E)",
+      "description": "\u0422\u0435\u0441\u0442 \u0027Breadcrumbs navigation\u0027 (breadcrumbs.spec.ts) \u0432\u044B\u043F\u043E\u043B\u043D\u044F\u043B\u0441\u044F \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0434\u043E\u043B\u0433\u043E: 9,5 \u0441\u0435\u043A. \u042D\u0442\u043E \u043C\u043E\u0436\u0435\u0442 \u0443\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u043D\u0430 \u043D\u0438\u0437\u043A\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438\u043B\u0438 \u0442\u044F\u0436\u0435\u043B\u044B\u0435 \u0431\u044D\u043A\u0435\u043D\u0434-\u043E\u043F\u0435\u0440\u0430\u0446\u0438\u0438.",
+      "recommendation": "1. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438 API \u043D\u0430 \u0441\u0442\u043E\u0440\u043E\u043D\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B \u0432 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0435: \u043D\u0435\u043E\u043F\u0442\u0438\u043C\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B (\u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, \u0434\u043B\u0438\u043D\u043D\u044B\u0435 XPath \u0431\u0435\u0437 ID) \u0437\u0430\u0441\u0442\u0430\u0432\u043B\u044F\u044E\u0442 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043F\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0442\u044C \u0432\u0441\u0451 \u0434\u0435\u0440\u0435\u0432\u043E DOM.\n3. \u0418\u0437\u0431\u0435\u0433\u0430\u0439\u0442\u0435 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0445 \u0437\u0430\u0434\u0435\u0440\u0436\u0435\u043A (await page.waitForTimeout())."
+    },
+    {
+      "title": "\u041C\u0435\u0434\u043B\u0435\u043D\u043D\u043E\u0435 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435 \u0442\u0435\u0441\u0442\u0430 (\u0421\u043B\u0430\u0431\u043E\u0435 \u043C\u0435\u0441\u0442\u043E)",
+      "description": "\u0422\u0435\u0441\u0442 \u0027Navigation buttons\u0027 (buttons-navigation.spec.ts) \u0432\u044B\u043F\u043E\u043B\u043D\u044F\u043B\u0441\u044F \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0434\u043E\u043B\u0433\u043E: 20,4 \u0441\u0435\u043A. \u042D\u0442\u043E \u043C\u043E\u0436\u0435\u0442 \u0443\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u043D\u0430 \u043D\u0438\u0437\u043A\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438\u043B\u0438 \u0442\u044F\u0436\u0435\u043B\u044B\u0435 \u0431\u044D\u043A\u0435\u043D\u0434-\u043E\u043F\u0435\u0440\u0430\u0446\u0438\u0438.",
+      "recommendation": "1. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438 API \u043D\u0430 \u0441\u0442\u043E\u0440\u043E\u043D\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B \u0432 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0435: \u043D\u0435\u043E\u043F\u0442\u0438\u043C\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B (\u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, \u0434\u043B\u0438\u043D\u043D\u044B\u0435 XPath \u0431\u0435\u0437 ID) \u0437\u0430\u0441\u0442\u0430\u0432\u043B\u044F\u044E\u0442 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043F\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0442\u044C \u0432\u0441\u0451 \u0434\u0435\u0440\u0435\u0432\u043E DOM.\n3. \u0418\u0437\u0431\u0435\u0433\u0430\u0439\u0442\u0435 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0445 \u0437\u0430\u0434\u0435\u0440\u0436\u0435\u043A (await page.waitForTimeout())."
+    },
+    {
+      "title": "\u041C\u0435\u0434\u043B\u0435\u043D\u043D\u043E\u0435 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435 \u0442\u0435\u0441\u0442\u0430 (\u0421\u043B\u0430\u0431\u043E\u0435 \u043C\u0435\u0441\u0442\u043E)",
+      "description": "\u0422\u0435\u0441\u0442 \u0027Protected routes\u0027 (protected-routes.spec.ts) \u0432\u044B\u043F\u043E\u043B\u043D\u044F\u043B\u0441\u044F \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0434\u043E\u043B\u0433\u043E: 12,3 \u0441\u0435\u043A. \u042D\u0442\u043E \u043C\u043E\u0436\u0435\u0442 \u0443\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u043D\u0430 \u043D\u0438\u0437\u043A\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438\u043B\u0438 \u0442\u044F\u0436\u0435\u043B\u044B\u0435 \u0431\u044D\u043A\u0435\u043D\u0434-\u043E\u043F\u0435\u0440\u0430\u0446\u0438\u0438.",
+      "recommendation": "1. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438 API \u043D\u0430 \u0441\u0442\u043E\u0440\u043E\u043D\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B \u0432 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0435: \u043D\u0435\u043E\u043F\u0442\u0438\u043C\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B (\u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, \u0434\u043B\u0438\u043D\u043D\u044B\u0435 XPath \u0431\u0435\u0437 ID) \u0437\u0430\u0441\u0442\u0430\u0432\u043B\u044F\u044E\u0442 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043F\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0442\u044C \u0432\u0441\u0451 \u0434\u0435\u0440\u0435\u0432\u043E DOM.\n3. \u0418\u0437\u0431\u0435\u0433\u0430\u0439\u0442\u0435 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0445 \u0437\u0430\u0434\u0435\u0440\u0436\u0435\u043A (await page.waitForTimeout())."
+    },
+    {
+      "title": "\u041C\u0435\u0434\u043B\u0435\u043D\u043D\u043E\u0435 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435 \u0442\u0435\u0441\u0442\u0430 (\u0421\u043B\u0430\u0431\u043E\u0435 \u043C\u0435\u0441\u0442\u043E)",
+      "description": "\u0422\u0435\u0441\u0442 \u0027Registration form\u0027 (registration.spec.ts) \u0432\u044B\u043F\u043E\u043B\u043D\u044F\u043B\u0441\u044F \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0434\u043E\u043B\u0433\u043E: 10,0 \u0441\u0435\u043A. \u042D\u0442\u043E \u043C\u043E\u0436\u0435\u0442 \u0443\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u043D\u0430 \u043D\u0438\u0437\u043A\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438\u043B\u0438 \u0442\u044F\u0436\u0435\u043B\u044B\u0435 \u0431\u044D\u043A\u0435\u043D\u0434-\u043E\u043F\u0435\u0440\u0430\u0446\u0438\u0438.",
+      "recommendation": "1. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438 API \u043D\u0430 \u0441\u0442\u043E\u0440\u043E\u043D\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B \u0432 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0435: \u043D\u0435\u043E\u043F\u0442\u0438\u043C\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B (\u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, \u0434\u043B\u0438\u043D\u043D\u044B\u0435 XPath \u0431\u0435\u0437 ID) \u0437\u0430\u0441\u0442\u0430\u0432\u043B\u044F\u044E\u0442 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043F\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0442\u044C \u0432\u0441\u0451 \u0434\u0435\u0440\u0435\u0432\u043E DOM.\n3. \u0418\u0437\u0431\u0435\u0433\u0430\u0439\u0442\u0435 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0445 \u0437\u0430\u0434\u0435\u0440\u0436\u0435\u043A (await page.waitForTimeout())."
+    },
+    {
+      "title": "\u041C\u0435\u0434\u043B\u0435\u043D\u043D\u043E\u0435 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435 \u0442\u0435\u0441\u0442\u0430 (\u0421\u043B\u0430\u0431\u043E\u0435 \u043C\u0435\u0441\u0442\u043E)",
+      "description": "\u0422\u0435\u0441\u0442 \u0027Responsive layout works\u0027 (responsive.spec.ts) \u0432\u044B\u043F\u043E\u043B\u043D\u044F\u043B\u0441\u044F \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0434\u043E\u043B\u0433\u043E: 9,5 \u0441\u0435\u043A. \u042D\u0442\u043E \u043C\u043E\u0436\u0435\u0442 \u0443\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u043D\u0430 \u043D\u0438\u0437\u043A\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438\u043B\u0438 \u0442\u044F\u0436\u0435\u043B\u044B\u0435 \u0431\u044D\u043A\u0435\u043D\u0434-\u043E\u043F\u0435\u0440\u0430\u0446\u0438\u0438.",
+      "recommendation": "1. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438 API \u043D\u0430 \u0441\u0442\u043E\u0440\u043E\u043D\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B \u0432 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0435: \u043D\u0435\u043E\u043F\u0442\u0438\u043C\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B (\u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, \u0434\u043B\u0438\u043D\u043D\u044B\u0435 XPath \u0431\u0435\u0437 ID) \u0437\u0430\u0441\u0442\u0430\u0432\u043B\u044F\u044E\u0442 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043F\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0442\u044C \u0432\u0441\u0451 \u0434\u0435\u0440\u0435\u0432\u043E DOM.\n3. \u0418\u0437\u0431\u0435\u0433\u0430\u0439\u0442\u0435 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0445 \u0437\u0430\u0434\u0435\u0440\u0436\u0435\u043A (await page.waitForTimeout())."
+    },
+    {
+      "title": "\u041C\u0435\u0434\u043B\u0435\u043D\u043D\u043E\u0435 \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435 \u0442\u0435\u0441\u0442\u0430 (\u0421\u043B\u0430\u0431\u043E\u0435 \u043C\u0435\u0441\u0442\u043E)",
+      "description": "\u0422\u0435\u0441\u0442 \u0027Session timeout\u0027 (session-timeout.spec.ts) \u0432\u044B\u043F\u043E\u043B\u043D\u044F\u043B\u0441\u044F \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0434\u043E\u043B\u0433\u043E: 8,5 \u0441\u0435\u043A. \u042D\u0442\u043E \u043C\u043E\u0436\u0435\u0442 \u0443\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u043D\u0430 \u043D\u0438\u0437\u043A\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u043E\u0432 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438\u043B\u0438 \u0442\u044F\u0436\u0435\u043B\u044B\u0435 \u0431\u044D\u043A\u0435\u043D\u0434-\u043E\u043F\u0435\u0440\u0430\u0446\u0438\u0438.",
+      "recommendation": "1. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B \u0438 API \u043D\u0430 \u0441\u0442\u043E\u0440\u043E\u043D\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B \u0432 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0435: \u043D\u0435\u043E\u043F\u0442\u0438\u043C\u0430\u043B\u044C\u043D\u044B\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B (\u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, \u0434\u043B\u0438\u043D\u043D\u044B\u0435 XPath \u0431\u0435\u0437 ID) \u0437\u0430\u0441\u0442\u0430\u0432\u043B\u044F\u044E\u0442 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043F\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u044B\u0432\u0430\u0442\u044C \u0432\u0441\u0451 \u0434\u0435\u0440\u0435\u0432\u043E DOM.\n3. \u0418\u0437\u0431\u0435\u0433\u0430\u0439\u0442\u0435 \u0444\u0438\u043A\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0445 \u0437\u0430\u0434\u0435\u0440\u0436\u0435\u043A (await page.waitForTimeout())."
+    },
+    {
+      "title": "\u0422\u0430\u0439\u043C\u0430\u0443\u0442 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u0432 \u0027Brute force protection\u0027",
+      "description": "\u0422\u0435\u0441\u0442 \u043E\u0436\u0438\u0434\u0430\u043B \u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0438 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043B\u0441\u044F \u043F\u043E \u0442\u0430\u0439\u043C\u0430\u0443\u0442\u0443. \u0424\u0430\u0439\u043B: brute-force.spec.ts.",
+      "recommendation": "1. \u0423\u0431\u0435\u0434\u0438\u0442\u0435\u0441\u044C, \u0447\u0442\u043E \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u0443\u0441\u043F\u0435\u0432\u0430\u0435\u0442 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043A\u043E\u043D\u0442\u0435\u043D\u0442. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0431\u044D\u043A\u0435\u043D\u0434-\u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u0412 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0430\u0445 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u044F\u0432\u043D\u044B\u0435 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F: await locator.waitFor({ state: \u0027visible\u0027 }) \u043F\u0435\u0440\u0435\u0434 \u0432\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043C.\n3. \u0415\u0441\u043B\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0437\u0430\u0432\u0435\u0434\u043E\u043C\u043E \u0434\u043E\u043B\u0433\u043E, \u0443\u0432\u0435\u043B\u0438\u0447\u044C\u0442\u0435 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0439 \u0442\u0430\u0439\u043C\u0430\u0443\u0442 (timeout) \u0432 \u043A\u043E\u0434\u0435 \u0442\u0435\u0441\u0442\u0430 \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F."
+    },
+    {
+      "title": "\u0422\u0430\u0439\u043C\u0430\u0443\u0442 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u0432 \u0027Add item to cart\u0027",
+      "description": "\u0422\u0435\u0441\u0442 \u043E\u0436\u0438\u0434\u0430\u043B \u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0438 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043B\u0441\u044F \u043F\u043E \u0442\u0430\u0439\u043C\u0430\u0443\u0442\u0443. \u0424\u0430\u0439\u043B: cart.spec.ts.",
+      "recommendation": "1. \u0423\u0431\u0435\u0434\u0438\u0442\u0435\u0441\u044C, \u0447\u0442\u043E \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u0443\u0441\u043F\u0435\u0432\u0430\u0435\u0442 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043A\u043E\u043D\u0442\u0435\u043D\u0442. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0431\u044D\u043A\u0435\u043D\u0434-\u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u0412 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0430\u0445 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u044F\u0432\u043D\u044B\u0435 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F: await locator.waitFor({ state: \u0027visible\u0027 }) \u043F\u0435\u0440\u0435\u0434 \u0432\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043C.\n3. \u0415\u0441\u043B\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0437\u0430\u0432\u0435\u0434\u043E\u043C\u043E \u0434\u043E\u043B\u0433\u043E, \u0443\u0432\u0435\u043B\u0438\u0447\u044C\u0442\u0435 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0439 \u0442\u0430\u0439\u043C\u0430\u0443\u0442 (timeout) \u0432 \u043A\u043E\u0434\u0435 \u0442\u0435\u0441\u0442\u0430 \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F."
+    },
+    {
+      "title": "\u0422\u0430\u0439\u043C\u0430\u0443\u0442 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u0432 \u0027Checkbox functionality\u0027",
+      "description": "\u0422\u0435\u0441\u0442 \u043E\u0436\u0438\u0434\u0430\u043B \u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0438 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043B\u0441\u044F \u043F\u043E \u0442\u0430\u0439\u043C\u0430\u0443\u0442\u0443. \u0424\u0430\u0439\u043B: checkboxes.spec.ts.",
+      "recommendation": "1. \u0423\u0431\u0435\u0434\u0438\u0442\u0435\u0441\u044C, \u0447\u0442\u043E \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u0443\u0441\u043F\u0435\u0432\u0430\u0435\u0442 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043A\u043E\u043D\u0442\u0435\u043D\u0442. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0431\u044D\u043A\u0435\u043D\u0434-\u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u0412 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0430\u0445 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u044F\u0432\u043D\u044B\u0435 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F: await locator.waitFor({ state: \u0027visible\u0027 }) \u043F\u0435\u0440\u0435\u0434 \u0432\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043C.\n3. \u0415\u0441\u043B\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0437\u0430\u0432\u0435\u0434\u043E\u043C\u043E \u0434\u043E\u043B\u0433\u043E, \u0443\u0432\u0435\u043B\u0438\u0447\u044C\u0442\u0435 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0439 \u0442\u0430\u0439\u043C\u0430\u0443\u0442 (timeout) \u0432 \u043A\u043E\u0434\u0435 \u0442\u0435\u0441\u0442\u0430 \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F."
+    },
+    {
+      "title": "\u041D\u0435\u0441\u043E\u0432\u043F\u0430\u0434\u0435\u043D\u0438\u0435 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u0439 (Assertion Failure) \u0432 \u0027Deep linking\u0027",
+      "description": "\u0424\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043D\u0435 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0435 \u0432 \u0442\u0435\u0441\u0442\u0435. \u0424\u0430\u0439\u043B: deep-linking.spec.ts.",
+      "recommendation": "1. \u0415\u0441\u043B\u0438 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u043E, \u043D\u043E \u0438\u0437\u043C\u0435\u043D\u0438\u043B\u0438\u0441\u044C \u0442\u0435\u043A\u0441\u0442\u044B/\u0434\u0438\u0437\u0430\u0439\u043D, \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B \u0438\u043B\u0438 \u043E\u0436\u0438\u0434\u0430\u0435\u043C\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F (expect) \u0432 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0435.\n2. \u0415\u0441\u043B\u0438 \u043F\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435 \u043E\u0448\u0438\u0431\u043E\u0447\u043D\u043E, \u043F\u0435\u0440\u0435\u0434\u0430\u0439\u0442\u0435 \u0431\u0430\u0433-\u0440\u0435\u043F\u043E\u0440\u0442 \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0430\u043C \u0441 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u043C \u0448\u0430\u0433\u043E\u0432 \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u044F."
+    },
+    {
+      "title": "\u0422\u0430\u0439\u043C\u0430\u0443\u0442 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u0432 \u0027Invalid login\u0027",
+      "description": "\u0422\u0435\u0441\u0442 \u043E\u0436\u0438\u0434\u0430\u043B \u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0438 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043B\u0441\u044F \u043F\u043E \u0442\u0430\u0439\u043C\u0430\u0443\u0442\u0443. \u0424\u0430\u0439\u043B: invalid-login.spec.ts.",
+      "recommendation": "1. \u0423\u0431\u0435\u0434\u0438\u0442\u0435\u0441\u044C, \u0447\u0442\u043E \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u0443\u0441\u043F\u0435\u0432\u0430\u0435\u0442 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043A\u043E\u043D\u0442\u0435\u043D\u0442. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0431\u044D\u043A\u0435\u043D\u0434-\u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u0412 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0430\u0445 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u044F\u0432\u043D\u044B\u0435 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F: await locator.waitFor({ state: \u0027visible\u0027 }) \u043F\u0435\u0440\u0435\u0434 \u0432\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043C.\n3. \u0415\u0441\u043B\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0437\u0430\u0432\u0435\u0434\u043E\u043C\u043E \u0434\u043E\u043B\u0433\u043E, \u0443\u0432\u0435\u043B\u0438\u0447\u044C\u0442\u0435 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0439 \u0442\u0430\u0439\u043C\u0430\u0443\u0442 (timeout) \u0432 \u043A\u043E\u0434\u0435 \u0442\u0435\u0441\u0442\u0430 \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F."
+    },
+    {
+      "title": "\u041D\u0435\u0441\u043E\u0432\u043F\u0430\u0434\u0435\u043D\u0438\u0435 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u0439 (Assertion Failure) \u0432 \u0027Links validation\u0027",
+      "description": "\u0424\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043D\u0435 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0435 \u0432 \u0442\u0435\u0441\u0442\u0435. \u0424\u0430\u0439\u043B: links-navigation.spec.ts.",
+      "recommendation": "1. \u0415\u0441\u043B\u0438 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u043E, \u043D\u043E \u0438\u0437\u043C\u0435\u043D\u0438\u043B\u0438\u0441\u044C \u0442\u0435\u043A\u0441\u0442\u044B/\u0434\u0438\u0437\u0430\u0439\u043D, \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B \u0438\u043B\u0438 \u043E\u0436\u0438\u0434\u0430\u0435\u043C\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F (expect) \u0432 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0435.\n2. \u0415\u0441\u043B\u0438 \u043F\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435 \u043E\u0448\u0438\u0431\u043E\u0447\u043D\u043E, \u043F\u0435\u0440\u0435\u0434\u0430\u0439\u0442\u0435 \u0431\u0430\u0433-\u0440\u0435\u043F\u043E\u0440\u0442 \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0430\u043C \u0441 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u043C \u0448\u0430\u0433\u043E\u0432 \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u044F."
+    },
+    {
+      "title": "\u0422\u0430\u0439\u043C\u0430\u0443\u0442 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u0432 \u0027Successful login\u0027",
+      "description": "\u0422\u0435\u0441\u0442 \u043E\u0436\u0438\u0434\u0430\u043B \u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0438 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043B\u0441\u044F \u043F\u043E \u0442\u0430\u0439\u043C\u0430\u0443\u0442\u0443. \u0424\u0430\u0439\u043B: login.spec.ts.",
+      "recommendation": "1. \u0423\u0431\u0435\u0434\u0438\u0442\u0435\u0441\u044C, \u0447\u0442\u043E \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u0443\u0441\u043F\u0435\u0432\u0430\u0435\u0442 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043A\u043E\u043D\u0442\u0435\u043D\u0442. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0431\u044D\u043A\u0435\u043D\u0434-\u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u0412 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0430\u0445 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u044F\u0432\u043D\u044B\u0435 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F: await locator.waitFor({ state: \u0027visible\u0027 }) \u043F\u0435\u0440\u0435\u0434 \u0432\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043C.\n3. \u0415\u0441\u043B\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0437\u0430\u0432\u0435\u0434\u043E\u043C\u043E \u0434\u043E\u043B\u0433\u043E, \u0443\u0432\u0435\u043B\u0438\u0447\u044C\u0442\u0435 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0439 \u0442\u0430\u0439\u043C\u0430\u0443\u0442 (timeout) \u0432 \u043A\u043E\u0434\u0435 \u0442\u0435\u0441\u0442\u0430 \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F."
+    },
+    {
+      "title": "\u041D\u0435\u0441\u043E\u0432\u043F\u0430\u0434\u0435\u043D\u0438\u0435 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u0439 (Assertion Failure) \u0432 \u0027Menu navigation\u0027",
+      "description": "\u0424\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043D\u0435 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0435 \u0432 \u0442\u0435\u0441\u0442\u0435. \u0424\u0430\u0439\u043B: menu-navigation.spec.ts.",
+      "recommendation": "1. \u0415\u0441\u043B\u0438 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u043E, \u043D\u043E \u0438\u0437\u043C\u0435\u043D\u0438\u043B\u0438\u0441\u044C \u0442\u0435\u043A\u0441\u0442\u044B/\u0434\u0438\u0437\u0430\u0439\u043D, \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B \u0438\u043B\u0438 \u043E\u0436\u0438\u0434\u0430\u0435\u043C\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F (expect) \u0432 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0435.\n2. \u0415\u0441\u043B\u0438 \u043F\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435 \u043E\u0448\u0438\u0431\u043E\u0447\u043D\u043E, \u043F\u0435\u0440\u0435\u0434\u0430\u0439\u0442\u0435 \u0431\u0430\u0433-\u0440\u0435\u043F\u043E\u0440\u0442 \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0430\u043C \u0441 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u043C \u0448\u0430\u0433\u043E\u0432 \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u044F."
+    },
+    {
+      "title": "\u0422\u0430\u0439\u043C\u0430\u0443\u0442 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u0432 \u0027Password recovery\u0027",
+      "description": "\u0422\u0435\u0441\u0442 \u043E\u0436\u0438\u0434\u0430\u043B \u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0438 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043B\u0441\u044F \u043F\u043E \u0442\u0430\u0439\u043C\u0430\u0443\u0442\u0443. \u0424\u0430\u0439\u043B: password-recovery.spec.ts.",
+      "recommendation": "1. \u0423\u0431\u0435\u0434\u0438\u0442\u0435\u0441\u044C, \u0447\u0442\u043E \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u0443\u0441\u043F\u0435\u0432\u0430\u0435\u0442 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043A\u043E\u043D\u0442\u0435\u043D\u0442. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0431\u044D\u043A\u0435\u043D\u0434-\u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u0412 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0430\u0445 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u044F\u0432\u043D\u044B\u0435 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F: await locator.waitFor({ state: \u0027visible\u0027 }) \u043F\u0435\u0440\u0435\u0434 \u0432\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043C.\n3. \u0415\u0441\u043B\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0437\u0430\u0432\u0435\u0434\u043E\u043C\u043E \u0434\u043E\u043B\u0433\u043E, \u0443\u0432\u0435\u043B\u0438\u0447\u044C\u0442\u0435 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0439 \u0442\u0430\u0439\u043C\u0430\u0443\u0442 (timeout) \u0432 \u043A\u043E\u0434\u0435 \u0442\u0435\u0441\u0442\u0430 \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F."
+    },
+    {
+      "title": "\u041D\u0435\u0441\u043E\u0432\u043F\u0430\u0434\u0435\u043D\u0438\u0435 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u0439 (Assertion Failure) \u0432 \u0027Roles and permissions\u0027",
+      "description": "\u0424\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0435 \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F \u043D\u0435 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0435 \u0432 \u0442\u0435\u0441\u0442\u0435. \u0424\u0430\u0439\u043B: roles.spec.ts.",
+      "recommendation": "1. \u0415\u0441\u043B\u0438 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u043E, \u043D\u043E \u0438\u0437\u043C\u0435\u043D\u0438\u043B\u0438\u0441\u044C \u0442\u0435\u043A\u0441\u0442\u044B/\u0434\u0438\u0437\u0430\u0439\u043D, \u043E\u0431\u043D\u043E\u0432\u0438\u0442\u0435 \u0441\u0435\u043B\u0435\u043A\u0442\u043E\u0440\u044B \u0438\u043B\u0438 \u043E\u0436\u0438\u0434\u0430\u0435\u043C\u044B\u0435 \u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F (expect) \u0432 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0435.\n2. \u0415\u0441\u043B\u0438 \u043F\u043E\u0432\u0435\u0434\u0435\u043D\u0438\u0435 \u043E\u0448\u0438\u0431\u043E\u0447\u043D\u043E, \u043F\u0435\u0440\u0435\u0434\u0430\u0439\u0442\u0435 \u0431\u0430\u0433-\u0440\u0435\u043F\u043E\u0440\u0442 \u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u0447\u0438\u043A\u0430\u043C \u0441 \u043E\u043F\u0438\u0441\u0430\u043D\u0438\u0435\u043C \u0448\u0430\u0433\u043E\u0432 \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u044F."
+    },
+    {
+      "title": "\u0422\u0430\u0439\u043C\u0430\u0443\u0442 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u0432 \u0027SPA routing\u0027",
+      "description": "\u0422\u0435\u0441\u0442 \u043E\u0436\u0438\u0434\u0430\u043B \u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u044F \u044D\u043B\u0435\u043C\u0435\u043D\u0442\u0430 \u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0435 \u0438 \u0437\u0430\u0432\u0435\u0440\u0448\u0438\u043B\u0441\u044F \u043F\u043E \u0442\u0430\u0439\u043C\u0430\u0443\u0442\u0443. \u0424\u0430\u0439\u043B: spa-routing.spec.ts.",
+      "recommendation": "1. \u0423\u0431\u0435\u0434\u0438\u0442\u0435\u0441\u044C, \u0447\u0442\u043E \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u0430 \u0443\u0441\u043F\u0435\u0432\u0430\u0435\u0442 \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043A\u043E\u043D\u0442\u0435\u043D\u0442. \u041E\u043F\u0442\u0438\u043C\u0438\u0437\u0438\u0440\u0443\u0439\u0442\u0435 \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0431\u044D\u043A\u0435\u043D\u0434-\u0437\u0430\u043F\u0440\u043E\u0441\u043E\u0432 \u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u044F.\n2. \u0412 \u0430\u0432\u0442\u043E\u0442\u0435\u0441\u0442\u0430\u0445 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u044F\u0432\u043D\u044B\u0435 \u043E\u0436\u0438\u0434\u0430\u043D\u0438\u044F: await locator.waitFor({ state: \u0027visible\u0027 }) \u043F\u0435\u0440\u0435\u0434 \u0432\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435\u043C.\n3. \u0415\u0441\u043B\u0438 \u044D\u043B\u0435\u043C\u0435\u043D\u0442 \u0437\u0430\u0433\u0440\u0443\u0436\u0430\u0435\u0442\u0441\u044F \u0437\u0430\u0432\u0435\u0434\u043E\u043C\u043E \u0434\u043E\u043B\u0433\u043E, \u0443\u0432\u0435\u043B\u0438\u0447\u044C\u0442\u0435 \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u044B\u0439 \u0442\u0430\u0439\u043C\u0430\u0443\u0442 (timeout) \u0432 \u043A\u043E\u0434\u0435 \u0442\u0435\u0441\u0442\u0430 \u0434\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F."
+    }
+  ]
+}

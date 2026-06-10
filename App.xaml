@@ -1,0 +1,24 @@
+<Application x:Class="TestAutomationShell.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TestAutomationShell" 
+             StartupUri="MainWindow.xaml">
+             
+    <!-- Ресурсы уровня приложения, включая цветовую палитру и кисти -->
+    <Application.Resources>
+        <!-- Основной синий цвет бренда -->
+        <Color x:Key="PrimaryBlue">#FF3B66F5</Color>
+        <!-- Кисть основного синего цвета -->
+        <SolidColorBrush x:Key="PrimaryBlueBrush" Color="{StaticResource PrimaryBlue}"/>
+        <!-- Кисть фона главного окна -->
+        <SolidColorBrush x:Key="WindowBgBrush" Color="#FFF5F6F8"/>
+        <!-- Кисть фона боковой панели -->
+        <SolidColorBrush x:Key="SidebarBgBrush" Color="#FFFFFFFF"/>
+        <!-- Кисть тонких/второстепенных границ -->
+        <SolidColorBrush x:Key="BorderSubtleBrush" Color="#FFE8EAED"/>
+        <!-- Кисть приглушенного цвета текста -->
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#FF6B7280"/>
+        <!-- Кисть основного цвета текста -->
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FF111827"/>
+    </Application.Resources>
+</Application>

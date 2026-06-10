@@ -1,0 +1,24 @@
+<!-- Корневой элемент проекта, указывающий на использование SDK для приложений .NET -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Группа свойств сборки проекта -->
+  <PropertyGroup>
+    <!-- Тип выходного файла: графическое приложение Windows (Windows Executable) -->
+    <OutputType>WinExe</OutputType>
+    <!-- Целевая платформа выполнения: .NET 9.0 для Windows -->
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <!-- Разрешить строгую валидацию на значения null -->
+    <Nullable>enable</Nullable>
+    <!-- Включить неявное использование пространств имен (Global Usings) -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Включить поддержку платформы WPF (Windows Presentation Foundation) -->
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <!-- Группа ссылок на пакеты NuGet -->
+  <ItemGroup>
+    <!-- Ссылка на библиотеку WebView2 для WPF для работы встроенного браузера -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3967.48" />
+  </ItemGroup>
+
+</Project>

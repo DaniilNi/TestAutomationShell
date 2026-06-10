@@ -1,0 +1,174 @@
+<UserControl x:Class="TestAutomationShell.Views.RunTestsView"
+             x:Name="Root"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="900" d:DesignWidth="980">
+    <!-- Ресурсы представления: стили заголовков, подсказок и кнопок запуска -->
+    <UserControl.Resources>
+        <!-- Стиль для заголовков подразделов (Доступные тесты, URL, Код, Файл) -->
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        </Style>
+        <!-- Стиль для описания и подсказок под заголовками -->
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <!-- Первичный стиль кнопки запуска с синим фоном и триггером состояния IsEnabled/MouseOver/Pressed -->
+        <Style x:Key="PrimaryRunButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryBlueBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="18,10"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <!-- Определение шаблона кнопки -->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <!-- Визуальные триггеры смены состояния активности и наведения мыши -->
+                        <ControlTemplate.Triggers>
+                            <!-- Триггер выключения кнопки -->
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.55"/>
+                            </Trigger>
+                            <!-- Триггер наведения мыши -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.92"/>
+                            </Trigger>
+                            <!-- Trigger нажатия -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- Второстепенный (призрачный) стиль кнопок с белым фоном и тонкой границей -->
+        <Style x:Key="GhostButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+    </UserControl.Resources>
+    <!-- Основная область с прокруткой для удобного размещения всех секций запуска -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <!-- Вертикальный контейнер с секциями настроек запуска тестов -->
+        <StackPanel Margin="0,0,8,12">
+            <!-- Секция: Доступные сценарии тестирования -->
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Доступные тесты"/>
+            <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,10"
+                       Text="Флажок определяет, войдёт ли тест в запуск."/>
+
+            <!-- Панель управления выбором тестов (обновить, включить все, исключить все) -->
+            <DockPanel LastChildFill="True" Margin="0,0,0,8">
+                <!-- Группа кнопок группового выбора тестов -->
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <Button x:Name="RefreshTestsButton" Content="Обновить" Style="{StaticResource GhostButton}" Click="RefreshTests_OnClick"/>
+                    <Button x:Name="SelectAllButton" Content="Включить все" Style="{StaticResource GhostButton}" Click="SelectAll_OnClick"/>
+                    <Button x:Name="SelectNoneButton" Content="Исключить все" Style="{StaticResource GhostButton}" Margin="0" Click="SelectNone_OnClick"/>
+                </StackPanel>
+                <!-- Подсказка с путем к каталогу тестов -->
+                <TextBlock x:Name="TestsRootHint" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="11"
+                           Foreground="{StaticResource TextMutedBrush}" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+
+            <!-- Прокручиваемый список найденных тестов Playwright в рамке -->
+            <Border BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Background="White" Padding="10" MaxHeight="260">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <!-- Шаблонный список чекбоксов для каждого найденного сценария -->
+                    <ItemsControl x:Name="TestsList" ItemsSource="{Binding ElementName=Root, Path=DiscoveredTests}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox Margin="0,0,0,8"
+                                          Content="{Binding DisplayLabel}"
+                                          IsChecked="{Binding IsIncluded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          MouseEnter="TestItem_MouseEnter"
+                                          MouseLeave="TestItem_MouseLeave"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Подсказка с описанием теста при наведении -->
+            <TextBlock x:Name="TestDescriptionHint" Margin="0,4,0,0" FontSize="12" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
+
+            <!-- Горизонтальный разделитель разделов -->
+            <Border Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="0,18,0,18"/>
+
+            <!-- Секция: Тестирование по URL-адресу -->
+            <TextBlock Style="{StaticResource SectionTitle}" Text="URL веб-приложения"/>
+            <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,8"
+                       Text="Введите URL тестируемого веб-приложения"/>
+            <!-- Поле ввода тестируемого URL-адреса -->
+            <TextBox x:Name="WebUrlTextBox"
+                     Padding="10,8"
+                     FontSize="13"
+                     Text=""/>
+            <!-- Кнопка запуска тестов для URL -->
+            <Button x:Name="RunUrlButton" Margin="0,10,0,0" Content="Запуск" Style="{StaticResource PrimaryRunButton}" Click="RunUrl_OnClick"/>
+
+            <!-- Горизонтальный разделитель разделов -->
+            <Border Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="0,22,0,22"/>
+
+            <!-- Секция: Тестирование по коду (передача переменных окружения) -->
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Код для тестирования"/>
+            <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,8"
+                       Text="Введите код, который нужно протестировать."/>
+            <!-- Многострочное поле для ввода кода инициализации -->
+            <TextBox x:Name="InitCodeTextBox"
+                     AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto"
+                     MinHeight="120"
+                     FontFamily="Consolas"
+                     FontSize="12"
+                     Padding="10,8"
+                     TextWrapping="Wrap"
+                     Text=""/>
+
+            <!-- Кнопка запуска тестов по коду -->
+            <Button x:Name="RunCodeButton" Margin="0,10,0,0" Content="Запуск" Style="{StaticResource PrimaryRunButton}" Click="RunCode_OnClick"/>
+
+            <!-- Горизонтальный разделитель разделов -->
+            <Border Height="1" Background="{StaticResource BorderSubtleBrush}" Margin="0,22,0,22"/>
+
+            <!-- Секция: Импорт локальных файлов/папок с приложением -->
+            <TextBlock Style="{StaticResource SectionTitle}" Text="Файл или каталог приложения"/>
+            <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,8"
+                       Text="Введите путь к исполняемому файлу или каталогу"/>
+            <!-- Текстовое поле, выводящее импортированный путь -->
+            <TextBox x:Name="AppDirectoryTextBox"
+                     Padding="10,8"
+                     FontSize="13"
+                     IsReadOnly="True"
+                     Background="#FFF9FAFB"
+                     Text="(не выбрано)"/>
+            <!-- Строка с кнопками вызова диалогов выбора папки/файла -->
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button x:Name="PickFileButton" Content="Импортировать файл…" Style="{StaticResource GhostButton}" Click="PickFile_OnClick"/>
+                <Button x:Name="PickDirectoryButton" Content="Импортировать папку…" Style="{StaticResource GhostButton}" Click="PickDirectory_OnClick"/>
+            </StackPanel>
+            <!-- Кнопка запуска тестов для импортированного приложения -->
+            <Button x:Name="RunDirectoryButton" Margin="0,10,0,0" Content="Запуск" Style="{StaticResource PrimaryRunButton}" Click="RunDirectory_OnClick"/>
+
+            <!-- Статусная строка хода выполнения прогона -->
+            <TextBlock x:Name="StatusText" Margin="0,18,0,0" FontSize="12" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

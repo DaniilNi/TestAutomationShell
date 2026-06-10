@@ -1,0 +1,16 @@
+# .NET
+bin/
+obj/
+publish_output/
+TestAutomationShell-Portable-win-x64.zip
+*.user
+*.suo
+
+# Node.js / Playwright
+node_modules/
+playwright-report/
+test-results/
+.local-browsers/
+node_temp/
+Node/
+node.zip

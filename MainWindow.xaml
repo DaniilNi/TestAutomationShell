@@ -1,0 +1,163 @@
+<Window x:Class="TestAutomationShell.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Автотесты — оболочка"
+        Height="820"
+        Width="1280"
+        MinWidth="960"
+        MinHeight="560"
+        Background="{StaticResource WindowBgBrush}">
+
+    <!-- Ресурсы стилей элементов окна -->
+    <Window.Resources>
+        <Style x:Key="SidebarListBox" TargetType="ListBox"> <!-- Стиль боковой панели -->
+            <Setter Property="Background" Value="Transparent"/> <!-- Отключение стандартного фона -->
+            <Setter Property="BorderThickness" Value="0"/> <!-- Отключение рамки -->
+            <Setter Property="Padding" Value="8,8,8,8"/> <!-- Внутренние отступы списка -->
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/> <!-- Отключение горизонтальной прокрутки -->
+        </Style>
+        
+        <Style x:Key="SubpageTabButtonStyle" TargetType="Button"> <!-- Стиль для кнопок вкладок подстраниц -->
+        
+            <Setter Property="FontSize" Value="13"/> <!-- Размер шрифта текста на вкладке -->
+            <Setter Property="Cursor" Value="Hand"/> <!-- Вид курсора при наведении -->
+            <Setter Property="BorderThickness" Value="1"/> <!-- Толщина границы кнопки -->
+            <Setter Property="SnapsToDevicePixels" Value="True"/> <!-- Выравнивание пикселей по сетке устройства для четкости -->
+            <Setter Property="Template"> <!-- Шаблон элемента управления кнопки -->
+                <Setter.Value> 
+                    <ControlTemplate TargetType="Button"> <!-- Определение шаблона кнопки -->
+                        <Border x:Name="TabBd"
+                                CornerRadius="8"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}"> <!-- Граница кнопки, связывающая свойства с шаблоном -->
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/> <!-- Презентатор содержимого кнопки с выравниванием по центру -->
+                        </Border>
+                        <ControlTemplate.Triggers> <!-- Триггеры для управления визуальными состояниями кнопки -->
+                            <Trigger Property="IsMouseOver" Value="True"> <!-- Триггер наведения мыши -->
+                                <Setter TargetName="TabBd" Property="Opacity" Value="0.92"/> <!-- Изменение прозрачности при наведении -->
+                            </Trigger> 
+                            <Trigger Property="IsPressed" Value="True"> <!-- Триггер нажатия кнопки -->
+                                <Setter TargetName="TabBd" Property="Opacity" Value="0.85"/> <!-- Изменение прозрачности при нажатии -->
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ListBoxItem" x:Key="SidebarListBoxItem"> <!-- Стиль для элементов списка в боковой панели -->
+            <Setter Property="Padding" Value="10,10,12,10"/> <!-- Внутренние отступы элемента -->
+            <Setter Property="Margin" Value="0,0,0,4"/> <!-- Внешние отступы элемента -->
+            <Setter Property="FontSize" Value="14"/> <!-- Размер шрифта текста -->
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/> <!-- Цвет текста по умолчанию из ресурсов -->
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/> <!-- Растягивание содержимого по горизонтали -->
+            <Setter Property="Template"> <!-- Шаблон элемента списка -->
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem"> <!-- Определение шаблона элемента списка -->
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="8" Padding="{TemplateBinding Padding}"> <!-- Граница элемента со скруглением углов -->
+                            <ContentPresenter/> <!-- Презентатор содержимого элемента списка -->
+                        </Border>
+                        <ControlTemplate.Triggers> <!-- Триггеры изменения состояний элемента списка -->
+                            <Trigger Property="IsMouseOver" Value="True"> <!-- Trigger наведения мыши -->
+                                <Setter TargetName="Bd" Property="Background" Value="#FFF3F4F6"/> <!-- Изменение фона при наведении -->
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True"> <!-- Trigger выбора элемента (выделения) -->
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource PrimaryBlueBrush}"/> <!-- Установка активного синего фона -->
+                                <Setter Property="Foreground" Value="White"/> <!-- Установка белого цвета текста -->
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid> <!-- Основная сетка разметки окна -->
+        <Grid.RowDefinitions> <!-- Определение строк основной сетки --> 
+            <RowDefinition Height="52"/> <!-- Верхняя строка для шапки (заголовка) -->
+            <RowDefinition Height="*"/> <!-- Нижняя строка для основной рабочей области -->
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1"> <!-- Шапка приложения с нижней границей -->
+            <DockPanel LastChildFill="False" Margin="16,0,16,0" VerticalAlignment="Center"> <!-- Док-панель для размещения элементов шапки слева и справа -->
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center"><!-- Левая часть шапки: логотип, название и меню -->
+                    <Border Width="32" Height="32" CornerRadius="8" Background="{StaticResource PrimaryBlueBrush}" VerticalAlignment="Center"> <!-- Декоративная иконка-логотип "TA" (Test Automation) -->
+                        <TextBlock Text="TA" Foreground="White" FontWeight="SemiBold" FontSize="13" 
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/> <!-- Текст внутри логотипа -->
+                    </Border>
+                    <TextBlock Text="Автотесты" FontSize="16" FontWeight="SemiBold" Margin="12,0,0,0" VerticalAlignment="Center"
+                               Foreground="{StaticResource TextPrimaryBrush}"/> <!-- Название приложения -->
+                    <Border Width="1" Height="20" Background="{StaticResource BorderSubtleBrush}" Margin="16,0,0,0" VerticalAlignment="Center"/> <!-- Вертикальный разделитель -->
+                    <TextBlock Text="Проекты · Запросы · Дашборды · Параметры · Администрирование"
+                               FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="16,0,0,0" VerticalAlignment="Center"/> <!-- Горизонтальное меню (заглушка) -->
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center"> <!-- Правая часть шапки: уведомления и профиль пользователя -->
+                    <Border Width="28" Height="28" CornerRadius="14" Background="#FFEEF2FF" ToolTip="Уведомления"> <!-- Иконка колокольчика уведомлений -->
+                        <TextBlock Text="🔔" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/> <!-- Символ уведомления -->
+                    </Border>
+                    <Border Width="32" Height="32" CornerRadius="16" Background="{StaticResource BorderSubtleBrush}" Margin="12,0,0,0" ToolTip="Профиль"> <!-- Иконка профиля с инициалами -->
+                        <TextBlock Text="DN" FontSize="11" FontWeight="SemiBold" Foreground="#FF374151"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/> <!-- Инициалы пользователя -->
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Row="1"> <!-- Нижняя область, содержащая боковую панель и рабочую область -->
+            <Grid.ColumnDefinitions> <!-- Определение колонок: фиксированная левая и адаптивная правая -->
+                <ColumnDefinition Width="280"/> <!-- Колонка для бокового меню -->
+                <ColumnDefinition Width="*"/> <!-- Колонка для контента страниц -->
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="{StaticResource SidebarBgBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,1,0"> <!-- Вертикальная панель компоновки бокового меню -->
+                <DockPanel> <!-- Блок информации о текущем проекте -->
+                    <Border DockPanel.Dock="Top" Padding="16,16,16,12" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1"> <!-- Группа текстов с информацией о проекте -->
+                        <StackPanel> <!-- Подпись над названием проекта -->
+                            <TextBlock Text="Текущий проект" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/> <!-- Название выбранного проекта с обрезкой текста -->
+                            <TextBlock Text="🚀 WFM Platform" FontSize="15" FontWeight="SemiBold" Margin="0,4,0,0"
+                                       Foreground="{StaticResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Border>
+                    <ListBox x:Name="SectionList"
+                             Style="{StaticResource SidebarListBox}"
+                             ItemContainerStyle="{StaticResource SidebarListBoxItem}"
+                             SelectionChanged="SectionList_OnSelectionChanged"/> <!-- Список основных разделов боковой панели -->
+                </DockPanel>
+            </Border>
+
+            <Grid Grid.Column="1" Background="{StaticResource WindowBgBrush}"> <!-- Рабочая область: подстраницы сверху, контент с прокруткой ниже -->
+                <Grid.RowDefinitions> <!-- Строки рабочей области: вкладки сверху, основная часть снизу -->
+                    <RowDefinition Height="Auto"/> <!-- Строка для вкладок (высота по содержимому) -->
+                    <RowDefinition Height="*"/> <!-- Строка для основного контента страницы -->
+                </Grid.RowDefinitions>
+
+                <Border x:Name="SubpageTabBarHost" Grid.Row="0" Background="White" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Visibility="Collapsed"> <!-- Панель вкладок подстраниц текущего раздела -->
+                    <StackPanel Margin="28,14,28,14" Orientation="Vertical"> <!-- Панель для заголовка и списка вкладок -->
+                        <TextBlock x:Name="SectionHeadingText" FontSize="11" Foreground="{StaticResource TextMutedBrush}"/> <!-- Заголовок активного раздела -->
+                        <StackPanel x:Name="SubpageTabBar" Orientation="Horizontal" Margin="0,10,0,0"/> <!-- Горизонтальный список кнопок-вкладок -->
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="28,20,28,28"> <!-- Область прокрутки для основного содержимого страницы -->
+                    <StackPanel> <!-- Вертикальный контейнер элементов страницы -->
+                        <TextBlock x:Name="BreadcrumbText" FontSize="12" Foreground="{StaticResource TextMutedBrush}"/> <!-- Навигационная цепочка (хлебные крошки) -->
+                        <TextBlock x:Name="PageTitle" FontSize="22" FontWeight="SemiBold" Margin="0,6,0,0"
+                                   Foreground="{StaticResource TextPrimaryBrush}"/> <!-- Основной заголовок открытой страницы -->
+                        <TextBlock x:Name="PageSubtitle" FontSize="13" Foreground="{StaticResource TextMutedBrush}" Margin="0,6,0,0" TextWrapping="Wrap"/> <!-- Описание (подзаголовок) открытой страницы -->
+
+                        <Border x:Name="PageBodyHost" Margin="0,20,0,0" CornerRadius="12" Background="White"
+                                BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" Padding="20"> <!-- Контейнер тела страницы с белым фоном и рамкой -->
+                            <ContentControl x:Name="PageBody"/> <!-- Элемент динамического отображения содержимого страницы -->
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

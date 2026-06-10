@@ -1,0 +1,64 @@
+name: Build and Release Portable App
+
+on:
+  release:
+    types: [created]
+  workflow_dispatch: # Позволяет запускать сборку вручную
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '9.0.x'
+
+    - name: Publish .NET App (Self-Contained)
+      run: dotnet publish TestAutomationShell.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./publish_output
+
+    - name: Download Portable Node.js
+      shell: powershell
+      run: |
+        $nodeVersion = "v20.11.1"
+        $nodeUrl = "https://nodejs.org/dist/$nodeVersion/node-$nodeVersion-win-x64.zip"
+        Invoke-WebRequest -Uri $nodeUrl -OutFile node.zip
+        Expand-Archive node.zip -DestinationPath ./node_temp
+        # Перемещаем содержимое в папку Node рядом с приложением
+        Move-Item ./node_temp/node-$nodeVersion-win-x64 ./publish_output/Node
+        Remove-Item node.zip
+        Remove-Item ./node_temp -Recurse
+
+    - name: Copy Tests folder
+      shell: powershell
+      run: |
+        Copy-Item -Path "./Tests" -Destination "./publish_output/Tests" -Recurse
+
+    - name: Install Playwright and Node Modules
+      shell: powershell
+      run: |
+        # Используем скачанный портативный Node.js для установки зависимостей
+        $env:PATH = "$(Get-Location)\publish_output\Node;" + $env:PATH
+        # Говорим Playwright устанавливать браузеры прямо в папку node_modules проекта
+        $env:PLAYWRIGHT_BROWSERS_PATH = "0"
+        
+        cd ./publish_output/Tests
+        npm install
+        npx playwright install chromium
+
+    - name: Create ZIP Archive
+      shell: powershell
+      run: |
+        Compress-Archive -Path ./publish_output/* -DestinationPath TestAutomationShell-Portable-win-x64.zip
+
+    - name: Upload Release Asset
+      if: github.event_name == 'release'
+      uses: softprops/action-gh-release@v1
+      with:
+        files: TestAutomationShell-Portable-win-x64.zip
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

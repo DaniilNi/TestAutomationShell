@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #F3F4F6; color: #1F2937; margin: 0; padding: 20px; }
+        .container { max-width: 960px; margin: 0 auto; }
+        .header { background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); color: white; padding: 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .header h1 { margin: 0; font-size: 20px; font-weight: 700; }
+        .header .target { font-size: 13px; opacity: 0.95; margin-top: 8px; word-break: break-all; font-family: Consolas, monospace; background: rgba(0,0,0,0.2); padding: 4px 8px; border-radius: 4px; display: inline-block; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+        .stat-card { background: rgba(255, 255, 255, 0.12); padding: 10px; border-radius: 8px; text-align: center; }
+        .stat-val { font-size: 18px; font-weight: 700; }
+        .stat-lbl { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+        .section-title { font-size: 15px; font-weight: 600; margin: 24px 0 12px 0; color: #374151; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #E5E7EB; padding-bottom: 6px; }
+        .rec-card { background: white; border-radius: 10px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); border-left: 5px solid #EF4444; }
+        .rec-card.warning { border-left-color: #F59E0B; }
+        .rec-card.info { border-left-color: #10B981; }
+        .rec-title { font-size: 14px; font-weight: 600; color: #111827; }
+        .rec-desc { font-size: 13px; color: #4B5563; margin-top: 6px; line-height: 1.4; }
+        .rec-box { background-color: #F9FAFB; border: 1px dashed #E5E7EB; border-radius: 6px; padding: 10px; margin-top: 10px; font-size: 12px; color: #374151; }
+        .rec-box strong { color: #111827; display: block; margin-bottom: 4px; }
+        .rec-box ul { margin: 0; padding-left: 16px; }
+        .rec-box li { margin-bottom: 3px; }
+        .test-table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .test-table th, .test-table td { padding: 10px 14px; text-align: left; font-size: 13px; }
+        .test-table th { background-color: #F9FAFB; font-weight: 600; color: #4B5563; border-bottom: 1px solid #E5E7EB; }
+        .test-table tr { border-bottom: 1px solid #F3F4F6; }
+        .test-table tr:last-child { border-bottom: none; }
+        .badge { display: inline-block; padding: 2px 6px; border-radius: 9999px; font-size: 10px; font-weight: 600; text-transform: uppercase; }
+        .badge.passed { background-color: #D1FAE5; color: #065F46; }
+        .badge.failed, .badge.timedOut { background-color: #FEE2E2; color: #991B1B; }
+        .badge.skipped { background-color: #F3F4F6; color: #374151; }
+        .error-pre { background: #FFF5F5; color: #C53030; padding: 10px; border-radius: 6px; font-family: Consolas, monospace; font-size: 11px; overflow-x: auto; margin-top: 6px; border: 1px solid #FEB2B2; white-space: pre-wrap; word-break: break-all; }
+        details.terminal-logs { margin-top: 8px; background: #1F2937; color: #E5E7EB; padding: 10px; border-radius: 6px; font-family: Consolas, monospace; font-size: 11px; }
+        details.terminal-logs summary { cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; color: #9CA3AF; font-weight: 500; outline: none; user-select: none; }
+        details.terminal-logs summary:hover { color: #F3F4F6; }
+        details.terminal-logs .log-content { white-space: pre-wrap; word-break: break-all; border-top: 1px solid #374151; padding-top: 8px; margin-top: 6px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Отчёт о тестировании (URL)</h1>
+            <div class="target">https://www.google.com/</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-val">27</div>
+                    <div class="stat-lbl">Всего тестов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" style="color:#A7F3D0">15</div>
+                    <div class="stat-lbl">Успешно</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val" style="color:#FCA5A5">12</div>
+                    <div class="stat-lbl">Ошибки</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val">304,8 с</div>
+                    <div class="stat-lbl">Длительность</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-val">04.06.2026 12:47</div>
+                    <div class="stat-lbl">Дата запуска</div>
+                </div>
+            </div>
+        </div>
+        <div class="section-title">⚠️ Обнаруженные ошибки, слабые места и рекомендации</div>
+            <div class="rec-card warning">
+                <div class="rec-title">Медленное выполнение теста (Слабое место)</div>
+                <div class="rec-desc">Тест &#39;Session timeout&#39; (session-timeout.spec.ts) выполнялся слишком долго: 9,1 сек. Это может указывать на низкую скорость загрузки элементов страницы или тяжелые бэкенд-операции.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Оптимизируйте скорость загрузки страницы и API на стороне приложения.</li><li>Проверьте селекторы в автотесте: неоптимальные селекторы (например, длинные XPath без ID) заставляют браузер пересчитывать всё дерево DOM.</li><li>Избегайте фиксированных задержек (await page.waitForTimeout()).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Таймаут ожидания элемента в &#39;Brute force protection&#39;</div>
+                <div class="rec-desc">Тест ожидал появления элемента на странице и завершился по таймауту. Файл: brute-force.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Убедитесь, что страница успевает загрузить контент. Оптимизируйте скорость бэкенд-запросов приложения.</li><li>В автотестах используйте явные ожидания: await locator.waitFor({ state: &#39;visible&#39; }) перед взаимодействием.</li><li>Если элемент загружается заведомо долго, увеличьте локальный таймаут (timeout) в коде теста для этого действия.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Таймаут ожидания элемента в &#39;Add item to cart&#39;</div>
+                <div class="rec-desc">Тест ожидал появления элемента на странице и завершился по таймауту. Файл: cart.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Убедитесь, что страница успевает загрузить контент. Оптимизируйте скорость бэкенд-запросов приложения.</li><li>В автотестах используйте явные ожидания: await locator.waitFor({ state: &#39;visible&#39; }) перед взаимодействием.</li><li>Если элемент загружается заведомо долго, увеличьте локальный таймаут (timeout) в коде теста для этого действия.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Таймаут ожидания элемента в &#39;Deep linking&#39;</div>
+                <div class="rec-desc">Тест ожидал появления элемента на странице и завершился по таймауту. Файл: deep-linking.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Убедитесь, что страница успевает загрузить контент. Оптимизируйте скорость бэкенд-запросов приложения.</li><li>В автотестах используйте явные ожидания: await locator.waitFor({ state: &#39;visible&#39; }) перед взаимодействием.</li><li>Если элемент загружается заведомо долго, увеличьте локальный таймаут (timeout) в коде теста для этого действия.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Таймаут ожидания элемента в &#39;Invalid login&#39;</div>
+                <div class="rec-desc">Тест ожидал появления элемента на странице и завершился по таймауту. Файл: invalid-login.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Убедитесь, что страница успевает загрузить контент. Оптимизируйте скорость бэкенд-запросов приложения.</li><li>В автотестах используйте явные ожидания: await locator.waitFor({ state: &#39;visible&#39; }) перед взаимодействием.</li><li>Если элемент загружается заведомо долго, увеличьте локальный таймаут (timeout) в коде теста для этого действия.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Таймаут ожидания элемента в &#39;Links validation&#39;</div>
+                <div class="rec-desc">Тест ожидал появления элемента на странице и завершился по таймауту. Файл: links-navigation.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Убедитесь, что страница успевает загрузить контент. Оптимизируйте скорость бэкенд-запросов приложения.</li><li>В автотестах используйте явные ожидания: await locator.waitFor({ state: &#39;visible&#39; }) перед взаимодействием.</li><li>Если элемент загружается заведомо долго, увеличьте локальный таймаут (timeout) в коде теста для этого действия.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Таймаут ожидания элемента в &#39;Successful login&#39;</div>
+                <div class="rec-desc">Тест ожидал появления элемента на странице и завершился по таймауту. Файл: login.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Убедитесь, что страница успевает загрузить контент. Оптимизируйте скорость бэкенд-запросов приложения.</li><li>В автотестах используйте явные ожидания: await locator.waitFor({ state: &#39;visible&#39; }) перед взаимодействием.</li><li>Если элемент загружается заведомо долго, увеличьте локальный таймаут (timeout) в коде теста для этого действия.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Несовпадение ожиданий (Assertion Failure) в &#39;Menu navigation&#39;</div>
+                <div class="rec-desc">Фактическое состояние приложения не соответствует проверке в тесте. Файл: menu-navigation.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Если приложение работает корректно, но изменились тексты/дизайн, обновите селекторы или ожидаемые значения (expect) в автотесте.</li><li>Если поведение ошибочно, передайте баг-репорт разработчикам с описанием шагов воспроизведения.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Таймаут ожидания элемента в &#39;Password recovery&#39;</div>
+                <div class="rec-desc">Тест ожидал появления элемента на странице и завершился по таймауту. Файл: password-recovery.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Убедитесь, что страница успевает загрузить контент. Оптимизируйте скорость бэкенд-запросов приложения.</li><li>В автотестах используйте явные ожидания: await locator.waitFor({ state: &#39;visible&#39; }) перед взаимодействием.</li><li>Если элемент загружается заведомо долго, увеличьте локальный таймаут (timeout) в коде теста для этого действия.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Несовпадение ожиданий (Assertion Failure) в &#39;Protected routes&#39;</div>
+                <div class="rec-desc">Фактическое состояние приложения не соответствует проверке в тесте. Файл: protected-routes.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Если приложение работает корректно, но изменились тексты/дизайн, обновите селекторы или ожидаемые значения (expect) в автотесте.</li><li>Если поведение ошибочно, передайте баг-репорт разработчикам с описанием шагов воспроизведения.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Несовпадение ожиданий (Assertion Failure) в &#39;Roles and permissions&#39;</div>
+                <div class="rec-desc">Фактическое состояние приложения не соответствует проверке в тесте. Файл: roles.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Если приложение работает корректно, но изменились тексты/дизайн, обновите селекторы или ожидаемые значения (expect) в автотесте.</li><li>Если поведение ошибочно, передайте баг-репорт разработчикам с описанием шагов воспроизведения.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Таймаут ожидания элемента в &#39;SPA routing&#39;</div>
+                <div class="rec-desc">Тест ожидал появления элемента на странице и завершился по таймауту. Файл: spa-routing.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Убедитесь, что страница успевает загрузить контент. Оптимизируйте скорость бэкенд-запросов приложения.</li><li>В автотестах используйте явные ожидания: await locator.waitFor({ state: &#39;visible&#39; }) перед взаимодействием.</li><li>Если элемент загружается заведомо долго, увеличьте локальный таймаут (timeout) в коде теста для этого действия.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="rec-card error">
+                <div class="rec-title">Таймаут ожидания элемента в &#39;Form validation&#39;</div>
+                <div class="rec-desc">Тест ожидал появления элемента на странице и завершился по таймауту. Файл: validation.spec.ts.</div>
+                <div class="rec-box">
+                    <strong>Рекомендации по улучшению и исправлению:</strong>
+                    <ul><li>Убедитесь, что страница успевает загрузить контент. Оптимизируйте скорость бэкенд-запросов приложения.</li><li>В автотестах используйте явные ожидания: await locator.waitFor({ state: &#39;visible&#39; }) перед взаимодействием.</li><li>Если элемент загружается заведомо долго, увеличьте локальный таймаут (timeout) в коде теста для этого действия.</li>
+                    </ul>
+                </div>
+            </div>
+        <div class="section-title">📋 Результаты по тест-кейсам</div>
+        <table class="test-table">
+            <thead>
+                <tr>
+                    <th>Название тест-кейса</th>
+                    <th>Файл спецификации</th>
+                    <th style="text-align:center">Статус</th>
+                    <th style="text-align:center">Время</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:500;">
+                        Breadcrumbs navigation
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Breadcrumbs found: 0
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">breadcrumbs.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">3,9 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Brute force protection
+                        <div class="error-pre">[31mTest timeout of 30000ms exceeded.[39m</div>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">brute-force.spec.ts</td>
+                    <td style="text-align:center"><span class="badge timedOut">Timeout</span></td>
+                    <td style="text-align:center; color:#6B7280;">30,1 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Navigation buttons
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Buttons found: 1
+Button 0: https://www.google.com/ -&gt; https://www.google.com/sorry/index?continue=https://www.google.com/search%3Fq%3D%26sca_esv%3Da82350b6429375af%26source%3Dhp%26ei%3D1R4hapTRLqjp7_UPmYCO6QY%26iflsig%3DAFdpzrgAAAAAaiEs5QK3tvbgT8sLd8LWRv4JPyKzIE1R%26aep%3D22%26udm%3D50%26ved%3D0ahUKEwjUj4WG_uyUAxWo9LsIHRmAI20QteYPCAY%26cs%3D0%26ictx%3D2%26oq%3D%26gs_lp%3DEgdnd3Mtd2l6IgBIAFAAWABwAHgAkAEAmAEAoAEAqgEAuAEByAEAmAIAoAIAmAMAkgcAoAcAsgcAuAcAwgcAyAcAgAgB%26sclient%3Dgws-wiz%26sei%3D1x4haqmTOZf_7_UPv4rekQg&amp;q=EgRVdWazGNi9hNEGIjBdsYuwE7SSD3JPZgozQo1B-JoRDOMtWCOYFI03TR1T-T6nZbyy_qNKi_2Wo68521cyAVJaAUM
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">buttons-navigation.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">5,3 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Add item to cart
+                        <div class="error-pre">Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+Locator: locator(&#39;button:has-text(&quot;Add&quot;),\n    button:has-text(&quot;Cart&quot;),\n    button:has-text(&quot;Купить&quot;),\n    button:has-text(&quot;В корзину&quot;),\n    button:has-text(&quot;Добавить&quot;)&#39;).first()
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+[2m  - Expect &quot;toBeVisible&quot; with timeout 5000ms[22m
+[2m  - waiting for locator(&#39;button:has-text(&quot;Add&quot;),\n    button:has-text(&quot;Cart&quot;),\n    button:has-text(&quot;Купить&quot;),\n    button:has-text(&quot;В корзину&quot;),\n    button:has-text(&quot;Добавить&quot;)&#39;).first()[22m
+</div>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">cart.spec.ts</td>
+                    <td style="text-align:center"><span class="badge failed">Failed</span></td>
+                    <td style="text-align:center; color:#6B7280;">7,7 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Checkbox functionality
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Checkboxes found: 0
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">checkboxes.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">3,0 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        No console errors
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">console-errors.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">2,2 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Deep linking
+                        <div class="error-pre">[31mTest timeout of 30000ms exceeded.[39m</div>
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Links found: 18
+Deep link passed: https://www.google.com/advanced_search?hl=kk&amp;fg=1
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">deep-linking.spec.ts</td>
+                    <td style="text-align:center"><span class="badge timedOut">Timeout</span></td>
+                    <td style="text-align:center; color:#6B7280;">30,1 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Dropdown functionality
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Dropdowns found: 0
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">dropdowns.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">3,1 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Email confirmation validation
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Email validation passed
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">email-confirmation.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">2,4 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Check entered URL loads successfully
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">generic_url.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">2,6 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Input fields validation
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Inputs found: 0
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">input-fields.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">2,5 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Input masks validation
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Masked inputs found: 0
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">input-masks.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">2,3 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Invalid login
+                        <div class="error-pre">[31mTest timeout of 30000ms exceeded.[39m</div>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">invalid-login.spec.ts</td>
+                    <td style="text-align:center"><span class="badge timedOut">Timeout</span></td>
+                    <td style="text-align:center; color:#6B7280;">30,0 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Links validation
+                        <div class="error-pre">[31mTest timeout of 30000ms exceeded.[39m</div>
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Links found: 17
+Link https://mail.google.com/mail/&amp;ogbl passed
+Link #main passed
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">links-navigation.spec.ts</td>
+                    <td style="text-align:center"><span class="badge timedOut">Timeout</span></td>
+                    <td style="text-align:center; color:#6B7280;">30,3 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Successful login
+                        <div class="error-pre">[31mTest timeout of 30000ms exceeded.[39m</div>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">login.spec.ts</td>
+                    <td style="text-align:center"><span class="badge timedOut">Timeout</span></td>
+                    <td style="text-align:center; color:#6B7280;">30,1 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Logout functionality
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Logout not found
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">logout.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">3,2 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Menu navigation
+                        <div class="error-pre">Error: [2mexpect([22m[31mreceived[39m[2m).[22mnot[2m.[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: not [32m&quot;https://www.google.com/&quot;[39m</div>
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Menu items found: 13
+Menu item 0 passed
+Menu item 1 passed
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">menu-navigation.spec.ts</td>
+                    <td style="text-align:center"><span class="badge failed">Failed</span></td>
+                    <td style="text-align:center; color:#6B7280;">14,7 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Page loads successfully
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">page-load.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">2,9 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Password recovery
+                        <div class="error-pre">Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+Locator: locator(&#39;a:has-text(&quot;Forgot&quot;),\n    a:has-text(&quot;Reset&quot;),\n    a:has-text(&quot;Забыли&quot;)&#39;).first()
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+[2m  - Expect &quot;toBeVisible&quot; with timeout 5000ms[22m
+[2m  - waiting for locator(&#39;a:has-text(&quot;Forgot&quot;),\n    a:has-text(&quot;Reset&quot;),\n    a:has-text(&quot;Забыли&quot;)&#39;).first()[22m
+</div>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">password-recovery.spec.ts</td>
+                    <td style="text-align:center"><span class="badge failed">Failed</span></td>
+                    <td style="text-align:center; color:#6B7280;">7,5 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Protected routes
+                        <div class="error-pre">Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeTruthy[2m()[22m
+
+Received: [31mfalse[39m</div>
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">/admin -&gt; https://www.google.com/admin (Status: 404)
+/dashboard -&gt; https://myaccount.google.com/intro/dashboard (Status: 200)
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">protected-routes.spec.ts</td>
+                    <td style="text-align:center"><span class="badge failed">Failed</span></td>
+                    <td style="text-align:center; color:#6B7280;">8,4 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Radio buttons functionality
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Radio buttons found: 0
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">radio-buttons.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">3,1 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Registration form
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Registration page not found
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">registration.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">3,8 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Responsive layout works
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">responsive.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">2,9 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Roles and permissions
+                        <div class="error-pre">Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeTruthy[2m()[22m
+
+Received: [31mfalse[39m</div>
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Admin restriction: false
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">roles.spec.ts</td>
+                    <td style="text-align:center"><span class="badge failed">Failed</span></td>
+                    <td style="text-align:center; color:#6B7280;">3,4 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Session timeout
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Waiting for session timeout...
+Current URL:
+    https://www.google.com/
+Initial URL: https://www.google.com/
+Current URL: https://www.google.com/
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">session-timeout.spec.ts</td>
+                    <td style="text-align:center"><span class="badge passed">Passed</span></td>
+                    <td style="text-align:center; color:#6B7280;">9,1 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        SPA routing
+                        <div class="error-pre">[31mTest timeout of 30000ms exceeded.[39m</div>
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">SPA links found: 18
+SPA route changed:
+          https://www.google.com/ -&gt; https://workspace.google.com/intl/en-US/gmail/
+SPA route changed:
+          https://www.google.com/ -&gt; https://www.google.com/imghp?hl=kk&amp;ogbl
+SPA route changed:
+          https://www.google.com/ -&gt; https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fwww.google.com%2F&amp;dsh=S1563138869%3A1780555615045216&amp;ec=futura_exp_og_so_72776762_e&amp;hl=kk&amp;passive=true&amp;flowName=GlifWebSignIn&amp;flowEntry=ServiceLogin&amp;ifkv=AcDsRvzOC5Cy_tJAkheTJ9q86ocM5JZda4sOydG2OYCJVH-tHw-mQq-ZNsJSS4zPe0pobivvzV-Y
+SPA route changed:
+          https://www.google.com/ -&gt; https://about.google/?utm_source=google-KZ&amp;utm_medium=referral&amp;utm_campaign=hp-footer&amp;fg=1
+SPA route changed:
+          https://www.google.com/ -&gt; https://business.google.com/ru-all/google-ads/?subid=ww-ww-et-g-awa-a-g_hpafoot1_1!o2&amp;utm_source=google.com&amp;utm_medium=referral&amp;utm_campaign=google_hpafooter&amp;fg=1
+SPA route changed:
+          https://www.google.com/ -&gt; https://business.google.com/en-all/business-profile/?subid=ww-ww-et-g-awa-a-g_hpbfoot1_1!o2&amp;utm_source=google.com&amp;utm_medium=referral&amp;utm_campaign=google_hpbfooter&amp;fg=1
+SPA route failed
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">spa-routing.spec.ts</td>
+                    <td style="text-align:center"><span class="badge timedOut">Timeout</span></td>
+                    <td style="text-align:center; color:#6B7280;">30,1 с</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:500;">
+                        Form validation
+                        <div class="error-pre">[31mTest timeout of 30000ms exceeded.[39m</div>
+                        <details class="terminal-logs">
+                            <summary>Терминал: сообщения и логи</summary>
+                            <div class="log-content">Forms found: 1
+Required fields: 0
+</div>
+                        </details>
+                    </td>
+                    <td style="color:#4B5563; font-family:monospace;">validation.spec.ts</td>
+                    <td style="text-align:center"><span class="badge timedOut">Timeout</span></td>
+                    <td style="text-align:center; color:#6B7280;">30,1 с</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
