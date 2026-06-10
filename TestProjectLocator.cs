@@ -26,11 +26,11 @@ internal static class TestProjectLocator
             }
         }
 
-        // 2. Альтернативный поиск вверх от директории запущенной сборки
-        var asm = Assembly.GetExecutingAssembly().Location;
-        if (!string.IsNullOrEmpty(asm))
+        // 2. Альтернативный поиск вверх от директории запущенного процесса (обход ограничения Single-File App)
+        var processPath = System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName;
+        if (!string.IsNullOrEmpty(processPath))
         {
-            var asmDir = new DirectoryInfo(Path.GetDirectoryName(asm)!);
+            var asmDir = new DirectoryInfo(Path.GetDirectoryName(processPath)!);
             for (var dir = asmDir; dir != null; dir = dir.Parent)
             {
                 var candidate = Path.Combine(dir.FullName, "Tests", "playwright.config.ts");

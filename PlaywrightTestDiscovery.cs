@@ -38,8 +38,8 @@ internal static class PlaywrightTestDiscovery
             StandardErrorEncoding = Encoding.UTF8
         };
         psi.ArgumentList.Add("/c");
-        psi.ArgumentList.Add("npx");
-        psi.ArgumentList.Add("playwright");
+        // Разделяем переданный playwrightCli на саму команду и аргументы (если это строка с пробелами, cmd /c обработает)
+        psi.ArgumentList.Add(playwrightCli);
         psi.ArgumentList.Add("test");
         psi.ArgumentList.Add("--list");
 
